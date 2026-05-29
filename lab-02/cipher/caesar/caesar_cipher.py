@@ -10,7 +10,7 @@ class CaesarCipher:
         text = text.upper()
         encrypted_text = []
         for letter in text:
-            letter_index = seft.alphabet.index(letter)
+            letter_index = self.alphabet.index(letter)
             output_index = (letter_index + key) % alphabet__len
             output_letter = self.alphabet[output_index]
             encrypted_text.append(output_letter)
@@ -21,8 +21,8 @@ class CaesarCipher:
         text = text.upper()
         decrypted_text = []
         for letter in text:
-            letter_index = seft.alphabet.index(letter)
-            output_index = (letter_index + key) % alphabet__len
+            letter_index = self.alphabet.index(letter)
+            output_index = (letter_index - key) % alphabet__len
             output_letter = self.alphabet[output_index]
             decrypted_text.append(output_letter)
         return "".join(decrypted_text)

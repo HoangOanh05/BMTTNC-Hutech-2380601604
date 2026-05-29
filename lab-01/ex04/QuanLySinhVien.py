@@ -5,43 +5,42 @@ class QuanLySinhVien:
     
     def generateID(self):
         maxId = 1
-        if (self.soLuongSinhVien()>0):
+        if(self.soLuongSinhVien() > 0):
             maxId = self.listSinhVien[0]._id
             for sv in self.listSinhVien:
-                if ( maxId < sv._id):
+                if (maxId < sv._id):
                     maxId = sv._id
-                maxId = maxId + 1
-            return maxId
-        
+            maxId = maxId + 1
+        return maxId
+    
     def soLuongSinhVien(self):
         return self.listSinhVien.__len__()
     
     def nhapSinhVien(self):
-        svId = seft.generateID()
-        name = input ("Nhap ten sinh vien: ")
-        sex = input("Nhap gioi tinh sinh vien: ")
-        major = input("Nhap chuyen nganh cua sinh vien: ")
-        diemTB = float (input("Nhap diem cua sinh vien: "))
-        sv = SinhVien(svId, name , major, diemTB)
-        self.xepLoaiHocLuc(sv)
-        self.listSinhVien.append(sv)
-        
-        
-    def updateSinhVien(self,ID):
+        svId = self.generateID()
+        name = input("Nhập tên sinh viên: ")
+        sex = input("Nhập giới tính sinh viên: ")
+        major = input("Nhập chuyên ngành của sinh viên: ")
+        diemTB = float(input("Nhập điểm của sinh viên: "))
+        sv = SinhVien(svId,name,sex,major,diemTB)
+        self.XepLoaiHocLuc(sv)
+        self.listSinhVien.append(sv)  
+
+    def updateSinhVien(self, ID):
         sv:SinhVien = self.findByID(ID)
-        if ( sv != None):
-            name = input ("Nhap ten sinh vien: ")
-            sex = input("Nhap gioi tinh sinh vien: ")
-            major = input("Nhap chuyen nganh cua sinh vien: ")
-            diemTB = float (input("Nhap diem cua sinh vien: "))
+        if(sv != None):
+            name = input("Nhập tên sinh viên: ")
+            sex = input("Nhập giới tính sinh viên: ")
+            major = input("Nhập chuyên ngành của sinh viên: ")
+            diemTB = float(input("Nhập điểm của sinh viên: "))
             sv._name = name
             sv._sex = sex
             sv._major = major
             sv._diemTB = diemTB
-            self.xepLoaiHocLuc(sv)
-            
+            self.XepLoaiHocLuc(sv)
         else:
-            print("Sinh Vien co ID = {} khong ton tai".format(ID))
+            print("Sinh vien co ID = {} khong ton tai.".format(ID))
+            
     def sortByID(self):
         self.listSinhVien.sort(key=lambda x: x._id, reverse=False)
         
@@ -51,56 +50,48 @@ class QuanLySinhVien:
     def sortByDiemTB(self):
         self.listSinhVien.sort(key=lambda x: x._diemTB, reverse=False)
         
-    def findByID(seft,ID):
-        searchResult = None 
-        if(seft.soLuongSinhVien()>0):
-            for sv in seft.listSinhVien:
-                if(sv._id ==ID):
+    def findByID(self, ID):
+        searchResult = None
+        if (self.soLuongSinhVien() > 0):
+            for sv in self.listSinhVien:
+                if (sv._id == ID):
                     searchResult = sv
         return searchResult
     
-    def findByName(self,keyword):
+    def findByName(self, keyword):
         listSV = []
-        if (self.soLuongSinhVien()>0):
-         for sv in seft.listSinhVien:
-                if(keyword.upper() in sv._name.upper()):
+        if (self.soLuongSinhVien() > 0):
+            for sv in self.listSinhVien:
+                if (keyword.upper() in sv._name.upper()):
                     listSV.append(sv)
         return listSV
     
-    def deleteById (seft, ID):
+    def deleteById(self, ID):
         isDeleted = False
-        SV = seft.findByID( ID)
-        if ( sv !=None):
-            seft.listSinhVien.remove(sv)
+        sv = self.findByID(ID)
+        if (sv != None):
+            self.listSinhVien.remove(sv)
             isDeleted = True
         return isDeleted
     
-    def xepLoaiHocLuc(self, sv:SinhVien):
-        if (sv._diemTB >=8):
+    def XepLoaiHocLuc(self, sv:SinhVien):
+        if(sv._diemTB >= 8):
             sv._hocLuc = "Gioi"
-        elif (sv._diemTB >=6.5):
-             sv._hocLuc = "Kha"
-        elif (sv._diemTB >=5):
-             sv._hocLuc = "Trung Binh"
-             
+        elif(sv._diemTB >= 6.5):
+            sv._hocLuc = "Kha"
+        elif(sv._diemTB >= 5):
+            sv._hocLuc = "Trung Binh"
         else:
-             sv._hocLuc = "Yeu"
-             
-        def showSinhVien(self,listSV):
-            print("{:<8} {:<18} {:<8} {:<8} {:<8}"
-                  .format("ID", "Name", "Major", "Diem TB ", "Hoc Luc"))
-            if( listSV._len_()>0):
-                for sv in listSV:
-                     print("{:<8} {:<18} {:<8} {:<8} {:<8}"
-                           .format(sv._id,sv._name,sv._sex,sv._major, sv._diemTB, sv._hocLuc))
-            print("\n")
+            sv._hocLuc = "Yeu"
             
-            
-        def getListSinhVien(self):
-            return self.listSinhVien
+    def ShowSinhVien(self, ListSV):
+        print("{:<8} {:<18} {:<8} {:<8} {:<8} {:<8}"
+              .format("ID", "Name", "Sex", "Major", "Điem TB", "Hoc Luc"))
+        if(ListSV.__len__() > 0):
+            for sv in ListSV:
+                print("{:<8} {:<18} {:<8} {:<8} {:<8} {:<8}"
+                      .format(sv._id, sv._name, sv._sex, sv._major, sv._diemTB, sv._hocLuc))
+        print("\n")
         
-        
-        
-            
-            
-    
+    def getListSinhVien(self):
+        return self.listSinhVien
