@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Vigenere Cipher</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #eef2f7, #dfe9f3);
+        }
+
+        .box {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            font-weight: bold;
+            color: #007bff;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <div class="title">VIGENERE CIPHER</div>
+
+    <table class="table">
+
+        <!-- ENCRYPTION -->
+        <tr>
+            <td class="section">ENCRYPTION</td>
+        </tr>
+
+        <tr>
+            <td>
+                <form method="POST" action="vigenere/encrypt">
+
+                    <div class="form-group">
+                        <label>Plain text</label>
+                        <input type="text"
+                               class="form-control"
+                               name="inputPlainText"
+                               pattern="[A-Za-z ]+"
+                               required autofocus>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Key</label>
+                        <input type="text"
+                               class="form-control"
+                               name="inputKeyPlain"
+                               pattern="[A-Za-z]+"
+                               required>
+                    </div>
+
+                    <button class="btn btn-primary btn-block">Encrypt</button>
+                </form>
+            </td>
+        </tr>
+
+        <!-- DECRYPTION -->
+        <tr>
+            <td class="section">DECRYPTION</td>
+        </tr>
+
+        <tr>
+            <td>
+                <form method="POST" action="vigenere/decrypt">
+
+                    <div class="form-group">
+                        <label>Cipher text</label>
+                        <input type="text"
+                               class="form-control"
+                               name="inputCipherText"
+                               pattern="[A-Za-z ]+"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Key</label>
+                        <input type="text"
+                               class="form-control"
+                               name="inputKeyCipher"
+                               pattern="[A-Za-z]+"
+                               required>
+                    </div>
+
+                    <button class="btn btn-success btn-block">Decrypt</button>
+                </form>
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>
