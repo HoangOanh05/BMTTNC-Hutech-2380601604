@@ -31,6 +31,12 @@
             color: #007bff;
             margin-top: 10px;
         }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
     </style>
 </head>
 
@@ -42,31 +48,34 @@
 
     <table class="table">
 
-        <!-- ENCRYPTION -->
         <tr>
             <td class="section">ENCRYPTION</td>
         </tr>
 
         <tr>
             <td>
-                <form method="POST" action="playfair/encrypt">
+                <form method="POST" action="playfair/encrypt" onsubmit="return validateEncrypt()">
 
                     <div class="form-group">
                         <label>Plain text</label>
                         <input type="text"
+                               id="plainText"
                                class="form-control"
                                name="inputPlainText"
-                               pattern="[A-Za-z ]+"
+                               pattern="[A-Za-z]+"
                                required autofocus>
                     </div>
 
                     <div class="form-group">
                         <label>Key</label>
                         <input type="text"
+                               id="keyEncrypt"
                                class="form-control"
                                name="inputKeyPlain"
                                pattern="[A-Za-z]+"
                                required>
+
+                        <div id="errEncrypt" class="error"></div>
                     </div>
 
                     <button class="btn btn-primary btn-block">Encrypt</button>
@@ -74,31 +83,34 @@
             </td>
         </tr>
 
-        <!-- DECRYPTION -->
         <tr>
             <td class="section">DECRYPTION</td>
         </tr>
 
         <tr>
             <td>
-                <form method="POST" action="playfair/decrypt">
+                <form method="POST" action="playfair/decrypt" onsubmit="return validateDecrypt()">
 
                     <div class="form-group">
                         <label>Cipher text</label>
                         <input type="text"
+                               id="cipherText"
                                class="form-control"
                                name="inputCipherText"
-                               pattern="[A-Za-z ]+"
+                               pattern="[A-Za-z]+"
                                required>
                     </div>
 
                     <div class="form-group">
                         <label>Key</label>
                         <input type="text"
+                               id="keyDecrypt"
                                class="form-control"
                                name="inputKeyCipher"
                                pattern="[A-Za-z]+"
                                required>
+
+                        <div id="errDecrypt" class="error"></div>
                     </div>
 
                     <button class="btn btn-success btn-block">Decrypt</button>
@@ -109,6 +121,54 @@
     </table>
 
 </div>
+
+<script>
+    // ================= VALIDATE ENCRYPT =================
+    function validateEncrypt() {
+        let text = document.getElementById("plainText").value;
+        let key = document.getElementById("keyEncrypt").value;
+        let err = document.getElementById("errEncrypt");
+
+        if (text.length < 2) {
+            err.innerText = "Plain text quá ngắn";
+            return false;
+        }
+
+        if (key.length < 3) {
+            err.innerText = "Key phải ít nhất 3 ký tự";
+            return false;
+        }
+
+        err.innerText = "";
+        return true;
+    }
+
+    // ================= VALIDATE DECRYPT =================
+    function validateDecrypt() {
+        let text = document.getElementById("cipherText").value;
+        let key = document.getElementById("keyDecrypt").value;
+        let err = document.getElementById("errDecrypt");
+
+        if (text.length < 2) {
+            err.innerText = "Cipher text quá ngắn";
+            return false;
+        }
+
+        // RÀNG BUỘC CHẶN LỖI: Bản mã Playfair bắt buộc phải có độ dài chẵn để chia cặp mã hóa
+        if (text.length % 2 !== 0) {
+            err.innerText = "Cipher text phải có độ dài chẵn (Ví dụ: 2, 4, 6, 8 ký tự)";
+            return false;
+        }
+
+        if (key.length < 3) {
+            err.innerText = "Key phải ít nhất 3 ký tự";
+            return false;
+        }
+
+        err.innerText = "";
+        return true;
+    }
+</script>
 
 </body>
 </html>

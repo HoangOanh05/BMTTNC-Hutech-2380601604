@@ -131,4 +131,4 @@ def transposition_decrypt():
 
 # --------------------- MAIN FUNCTION ---------------------
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5050, debug=True)
+    app.run(host="0.0.0.0", port=500, debug=True)  # <-- Cổng thực tế đang chạy là 500

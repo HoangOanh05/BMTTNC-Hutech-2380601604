@@ -48,7 +48,6 @@
 
     <table class="table">
 
-        <!-- ENCRYPTION -->
         <tr>
             <td class="section">ENCRYPTION</td>
         </tr>
@@ -64,7 +63,7 @@
                                id="plainText"
                                class="form-control"
                                name="inputPlainText"
-                               pattern="[A-Za-z ]+"
+                               pattern="[A-Za-z0-9 ]+"
                                required autofocus>
                     </div>
 
@@ -86,7 +85,6 @@
             </td>
         </tr>
 
-        <!-- DECRYPTION -->
         <tr>
             <td class="section">DECRYPTION</td>
         </tr>
@@ -102,7 +100,7 @@
                                id="cipherText"
                                class="form-control"
                                name="inputCipherText"
-                               pattern="[A-Za-z ]+"
+                               pattern="[A-Za-z0-9 ]+"
                                required>
                     </div>
 
@@ -130,7 +128,8 @@
 
 <script>
     function validateEncrypt() {
-        let text = document.getElementById("plainText").value.replace(/ /g, "");
+        // Sử dụng /\s/g để xóa toàn bộ khoảng trắng, đếm chính xác độ dài ký tự thô (chữ + số)
+        let text = document.getElementById("plainText").value.replace(/\s/g, "");
         let key = parseInt(document.getElementById("keyEncrypt").value);
         let err = document.getElementById("errEncrypt");
 
@@ -149,7 +148,8 @@
     }
 
     function validateDecrypt() {
-        let text = document.getElementById("cipherText").value.replace(/ /g, "");
+        // Sử dụng /\s/g để xóa toàn bộ khoảng trắng, đếm chính xác độ dài ký tự thô (chữ + số)
+        let text = document.getElementById("cipherText").value.replace(/\s/g, "");
         let key = parseInt(document.getElementById("keyDecrypt").value);
         let err = document.getElementById("errDecrypt");
 
